@@ -1,0 +1,354 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0052)https://goessner.net/articles/slideous/slideous.html -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <title>Slideous</title>
+
+    <meta name="author" content="Stefan Gössner">
+    <meta name="date" content="2005-11-13">
+    <meta name="company" content="FH LuH">
+    <meta name="location" content="Lemgo">
+    <meta name="autoincrement" content="false">
+    <link rel="stylesheet" type="text/css" href="./demo/slideous.css">
+    <script src="./slideous.js" type="text/javascript"> </script>
+    <style type="text/css" media="all">
+      table {
+        border: solid 1px black;
+        border-collapse: collapse;
+        empty-cells: show;
+        font-size: 100%;
+      }
+      table td, table th {
+        border-left: solid 1px black;
+        border-right: solid 1px black;
+        padding: 0.25em 0.5em 0.25em 0.5em;
+        text-align: center;
+      }
+      table tr.evn td, table tr.evn th { color: inherit; background-color: #ddd; }
+      table tr.odd td, table tr.odd th { color: inherit; background-color: #eee; }
+      table td.lft { text-align: left; }
+      table td.rht { text-align: right; }
+      table td.ctr { text-align: center; }
+
+      dl dt { font-weight: bold; }
+      blockquote { color:inherit; background:#cdc; border:solid 1px #999; margin-left:1em; padding:0.5em;}
+
+      /* code */
+      code { font-family:"Courier New", Courier, monospace; font-size:90%; color: #132; background-color: #cdc; }
+      pre.code { font-family:"Courier New", Courier, monospace; font-size:90%; color: #132; background: #eed; border:1px solid #999; padding:0 0.5em; overflow:auto; }
+      span.lno { color: gray; background-color: inherit; border-right: solid 1px gray; }
+      span.cmt { font-style: italic; color: green; background-color: inherit; }
+      span.str { font-style: italic; color: #8B0000; background-color: inherit; }
+      span.kwd { color: blue; background-color: inherit; }
+      span.op  { color: purple; background-color: inherit; }
+      span.xtag { color: navy; background-color: inherit; }
+      span.xnam { color: #4169E1; background-color: inherit; }
+      span.xval { font-style: italic; color: #8B0000; background-color: inherit; }
+    </style>
+  </head>
+  <body style="font-size: 125%;">
+    <!-- statusbar -->
+    <div id="statusbar" style="display: block;">
+      <span style="float:right;">
+        <span style="margin-right:4em;font-weight:bold;"><span id="slideidx">1</span> of 14</span>
+        <button id="homebutton" title="first slide">1</button>
+        <button id="prevslidebutton" title="previous slide">«</button>
+        <button id="previtembutton" title="previous item">‹</button>
+        <button id="nextitembutton" title="next item">›</button>
+        <button id="nextslidebutton" title="next slide">»</button>
+        <button id="endbutton" title="last slide">14</button>
+        <button id="incfontbutton" title="content">A+</button>
+        <button id="decfontbutton" title="first slide">A-</button>
+        <select id="tocbox" size="1"><option value="#s1">1. Slideous</option><option value="#s2">2. Content</option><option value="#s3">3. Slideous is ...</option><option value="#s4">4. Navigating Slideous</option><option value="#s5">5. Mouse Navigation</option><option value="#s6">6. Incremental Display</option><option value="#s7">7. Incremental Display - Example</option><option value="#s8">8. Create a Slideous Show</option><option value="#s9">9. Customising Slideous</option><option value="#s10">10. Configuration variables</option><option value="#s11">11. Configuration example</option><option value="#s12">12. Predefined Variables</option><option value="#s13">13. Statusbar</option><option value="#s14">14. Miscellaneous</option></select>
+      </span>
+      <span id="eos" style="visibility: hidden;">½</span>
+      <span title="Lemgo, 2005-11-13">Slideous, Stefan Gössner</span>
+    </div>
+
+    <!-- slides -->
+    <div class="slide" id="s1" style="display: block;">
+      <h1>Slideous</h1>
+      <h2 style="font-size:175%">A Lightweight HTML Based Presentation Tool</h2>
+      <div>--- <i>press F11 Key for Full Screen mode and then Page Down or Return Key to proceed</i> ---</div>
+      <h3>Stefan Gössner (stefan@goessner.net)</h3>
+    </div>
+    <div class="slide" id="s2" style="display: none;">
+      <h1>Content</h1>
+	    <ul id="toc" class="incremental"><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(1,true,true)">Slideous</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(2,true,true)">Content</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(3,true,true)">Slideous is ...</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(4,true,true)">Navigating Slideous</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(5,true,true)">Mouse Navigation</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(6,true,true)">Incremental Display</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(7,true,true)">Incremental Display - Example</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(8,true,true)">Create a Slideous Show</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(9,true,true)">Customising Slideous</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(10,true,true)">Configuration variables</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(11,true,true)">Configuration example</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(12,true,true)">Predefined Variables</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(13,true,true)">Statusbar</a></li><li style="visibility: hidden;"><a href="javascript:Slideous.gotoslide(14,true,true)">Miscellaneous</a></li></ul>
+    </div>
+   	<div class="slide" id="s3" style="display: none;">
+	   <h1>Slideous is ...</h1>
+	   <div><ul>
+<li class="u">a web based presentation application.</li>
+<li class="u">based on (X)HTML, CSS and Javascript</li>
+<li class="u">easily customisable.</li>
+<li class="u">lightweight.</li>
+<li class="u">inspired by <a href="http://www.meyerweb.com/eric/tools/s5/">S5</a> and <a href="http://www.w3.org/Talks/Tools/Slidy/">Html Slidy</a>.</li></ul></div>
+    </div>
+
+   	<div class="slide" id="s4" style="display: none;">
+	   <h1>Navigating Slideous</h1>
+	   <div><dl>
+<dt>Full screen</dt><dd>F11 key</dd>
+<dt>Next Slide</dt><dd>Page down key, Return key</dd>
+<dt>Previous Slide</dt><dd>Page up key</dd>
+<dt>Next Item</dt><dd>Single mouse click, Right Arrow key, Space bar</dd>
+<dt>Previous Item</dt><dd>Left Arrow key</dd>
+<dt>First Slide</dt><dd>Home key</dd>
+<dt>Last Slide</dt><dd>End key</dd>
+<dt>Font size</dt><dd>Use +/- key to increase/decrease font size</dd>
+<dt>Miscellaneous</dt><dd>C-key: navigates to Table of Content<br>
+M-key: Mouse navigation on/off<br>
+P-key: Print mode / Show all Slides<br>
+S-key: Statusbar off/on</dd></dl></div>
+    </div>
+
+   	<div class="slide" id="s5" style="display: none;">
+	   <h1>Mouse Navigation</h1>
+	   <div><p>Slide navigation via mouse click can be enabled/disabled temporarily with the <em>M</em>-key and permanently by setting the <code>{<i></i>$mousesensible}</code> variable. <em>(See <a href="javascript:Slideous.gotoslide(11,true,true)">Configuration variables</a>)</em>.</p>
+<p>In order to allow selecting content during the presentation, please note some special aspects with Slideous' mouse navigation:</p><ul>
+<li class="u">If the cursor position when <strong>pressing</strong> the mouse button <strong>differs</strong> from its position when <strong>releasing</strong> the button, you might have selected some content and no navigation is performed.</li>
+<li class="u">If the cursor position on button press and release is <strong>unchanged</strong> and <strong>some content</strong> was selected, the content is deselected and no navigation is performed. </li>
+<li class="u">If the cursor position on button press and release is <strong>unchanged</strong> and <strong>no content</strong> was selected, a navigation to the next item/slide is performed.</li></ul></div>
+    </div>
+
+   	<div class="slide" id="s6" style="display: none;">
+	   <h1>Incremental Display</h1>
+	   <div class="wiki"><p>Slides can be defined to use incremental display in three different ways</p><ul>
+<li class="u">setting the class attribute <em>"incremental"</em> for the elements
+</li></ul><blockquote><p>
+blockquote, dd, dt, h1 - h6, li, p, pre, img, object, table, td, th, tr
+</p></blockquote><ul>
+<li class="u">setting the class attribute <em>"incremental"</em> for any container element to affect its immediate child elements above.</li>
+<li class="u">setting the <code>{<i></i>$autoincrement}</code> variable locally or globally to <code>true</code> affects the elements
+</li></ul><blockquote><p>
+dl, ol, ul
+</p></blockquote>
+<p>You can modify these element lists in the configuration section of <em>slideous.js</em>.</p>
+<p><em>To see an example press Space Bar to proceed to next slide.</em></p></div>
+    </div>
+
+   	<div class="slide" id="s7" style="display: none;">
+	   <h1>Incremental Display - Example</h1>
+	   <div><p>Slideous uses ...</p><ul class="incremental">
+<li class="u" style="visibility: hidden;">HTML</li>
+<li class="u" style="visibility: hidden;">CSS</li>
+<li class="u" style="visibility: hidden;">Javascript</li></ul>
+<p class="incremental" style="visibility: hidden;">The first two acronyms mean
+</p><dl class="incremental">
+<dt style="visibility: hidden;">HTML</dt><dd style="visibility: hidden;">Hypertext Markup Language</dd>
+<dt style="visibility: hidden;">CSS</dt><dd style="visibility: hidden;">Cascading Style Sheets</dd></dl>
+<p class="incremental" style="visibility: hidden;">The keystroke navigation follows the rules</p>
+<div style="text-align:center;">
+<table class="incremental" style="visibility: hidden;"><tbody><tr class="evn" style="visibility: hidden;"><td><strong>Navigation Key</strong></td><td><strong>current slide is complete</strong></td><td><strong>current slide is incomplete</strong></td></tr>
+<tr class="odd" style="visibility: hidden;"><td class="lft">Tab, Right Arrow </td><td class="lft">next slide </td><td class="lft">next item </td></tr>
+<tr class="evn incremental" style="visibility: hidden;"><td class="lft" style="visibility: hidden;">Page Down </td><td class="lft" style="visibility: hidden;">next slide </td><td class="lft" style="visibility: hidden;">show current slide completely </td></tr></tbody></table>
+</div>
+<p class="incremental" style="visibility: hidden;">Incremental display with images behaves as expected</p>
+<div class="incremental" style="text-align:center;"><img src="./demo/PenroseRealSml.gif" alt="PenroseRealSml.gif" style="visibility: hidden;"> <img src="./demo/Penrose4RealRotSml.gif" alt="Penrose4RealRotSml.gif" style="visibility: hidden;"> <img src="./demo/Penrose5RealSml.gif" alt="Penrose5RealSml.gif" style="visibility: hidden;"></div>
+<p class="incremental" style="text-align: center; font-size: 75%; visibility: hidden;">Penrose models from <a href="http://www.cs.technion.ac.il/~gershon/EscherForReal/">Technion, Israel Institute of Technology</a>, with permission.<br>
+Thanks to (c) <a href="http://www.cs.technion.ac.il/~gershon">Gershon Elber</a> for the graphics.</p>
+<p class="incremental" style="visibility: hidden;">See the handout for this example markup <i>(P-key)</i></p>
+<div class="handout" style="display: none;">
+<pre class="code syntax_xml">&lt;<span class="xtag">p</span>&gt;Slideous uses ...&lt;/<span class="xtag">p</span>&gt;
+&lt;<span class="xtag">ul</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;
+  &lt;<span class="xtag">li</span> <span class="xnam">class</span>=<span class="xval">"u"</span>&gt;HTML&lt;/<span class="xtag">li</span>&gt;
+  &lt;<span class="xtag">li</span> <span class="xnam">class</span>=<span class="xval">"u"</span>&gt;CSS&lt;/<span class="xtag">li</span>&gt;
+  &lt;<span class="xtag">li</span> <span class="xnam">class</span>=<span class="xval">"u"</span>&gt;Javascript&lt;/<span class="xtag">li</span>&gt;
+&lt;/<span class="xtag">ul</span>&gt;
+&lt;<span class="xtag">p</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;The first two acronyms mean&lt;/<span class="xtag">p</span>&gt;
+&lt;<span class="xtag">dl</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;
+  &lt;<span class="xtag">dt</span>&gt;HTML&lt;/<span class="xtag">dt</span>&gt;&lt;<span class="xtag">dd</span>&gt;Hypertext Markup Language&lt;/<span class="xtag">dd</span>&gt;
+  &lt;<span class="xtag">dt</span>&gt;CSS&lt;/<span class="xtag">dt</span>&gt;&lt;<span class="xtag">dd</span>&gt;Cascading Style Sheets&lt;/<span class="xtag">dd</span>&gt;
+&lt;/<span class="xtag">dl</span>&gt;
+&lt;<span class="xtag">p</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;The keystroke navigation follows the rules&lt;/<span class="xtag">p</span>&gt;
+&lt;<span class="xtag">div</span> <span class="xnam">style</span>=<span class="xval">"text-align:center;"</span>&gt;
+  &lt;<span class="xtag">table</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;
+    &lt;<span class="xtag">tr</span> <span class="xnam">class</span>=<span class="xval">"evn"</span>&gt;
+      &lt;<span class="xtag">td</span>&gt;&lt;<span class="xtag">strong</span>&gt;Navigation Key&lt;/<span class="xtag">strong</span>&gt;&lt;/<span class="xtag">td</span>&gt;
+      &lt;<span class="xtag">td</span>&gt;&lt;<span class="xtag">strong</span>&gt;current slide is complete&lt;/<span class="xtag">strong</span>&gt;&lt;/<span class="xtag">td</span>&gt;
+      &lt;<span class="xtag">td</span>&gt;&lt;<span class="xtag">strong</span>&gt;current slide is incomplete&lt;/<span class="xtag">strong</span>&gt;&lt;/<span class="xtag">td</span>&gt;
+    &lt;/<span class="xtag">tr</span>&gt;
+    &lt;<span class="xtag">tr</span> <span class="xnam">class</span>=<span class="xval">"odd"</span>&gt;
+      &lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;Tab, Right Arrow &lt;/<span class="xtag">td</span>&gt;
+      &lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;next slide &lt;/<span class="xtag">td</span>&gt;&lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;next item &lt;/<span class="xtag">td</span>&gt;
+    &lt;/<span class="xtag">tr</span>&gt;
+    &lt;<span class="xtag">tr</span> <span class="xnam">class</span>=<span class="xval">"evn incremental"</span>&gt;
+      &lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;Page Down &lt;/<span class="xtag">td</span>&gt;
+      &lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;next slide &lt;/<span class="xtag">td</span>&gt;
+      &lt;<span class="xtag">td</span> <span class="xnam">class</span>=<span class="xval">"lft"</span>&gt;show current slide completely &lt;/<span class="xtag">td</span>&gt;
+    &lt;/<span class="xtag">tr</span>&gt;
+  &lt;/<span class="xtag">table</span>&gt;
+&lt;/<span class="xtag">div</span>&gt;
+&lt;<span class="xtag">p</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span>&gt;Incremental display with images behaves as expected&lt;/<span class="xtag">p</span>&gt;
+&lt;<span class="xtag">div</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span> <span class="xnam">style</span>=<span class="xval">"text-align:center;"</span>&gt;
+  &lt;<span class="xtag">img</span> <span class="xnam">src</span>=<span class="xval">"PenroseRealSml.gif"</span> <span class="xnam">alt</span>=<span class="xval">"Triangle"</span>/&gt;
+  &lt;<span class="xtag">img</span> <span class="xnam">src</span>=<span class="xval">"Penrose4RealRotSml.gif"</span> <span class="xnam">alt</span>=<span class="xval">"Square"</span>/&gt;
+  &lt;<span class="xtag">img</span> <span class="xnam">src</span>=<span class="xval">"Penrose5RealSml.gif"</span> <span class="xnam">alt</span>=<span class="xval">"Pentagon"</span>/&gt;
+&lt;/<span class="xtag">div</span>&gt;
+&lt;<span class="xtag">p</span> <span class="xnam">class</span>=<span class="xval">"incremental"</span> <span class="xnam">style</span>=<span class="xval">"text-align:center;font-size:75%;"</span>&gt;
+  Penrose models from [...]
+&lt;/<span class="xtag">p</span>&gt;</pre>
+</div>
+</div>
+    </div>
+
+   	<div class="slide" id="s8" style="display: none;">
+	   <h1>Create a Slideous Show</h1>
+	   <div><ul>
+<li class="u">Create a single HTML or XHTML file using the template below.</li>
+<li class="u">Reference the <em>slideous.css</em> and <em>slideous.js</em> files properly.</li>
+<li class="u">Append an arbitrary number of <em>&lt;div&gt;</em>'s for each slide.</li>
+<li class="u">Insert a <em>&lt;h1&gt;</em> heading and arbitrary HTML markup into every slide section. …
+</li></ul>
+<h3> Template </h3>
+
+<pre class="code syntax_xml">&lt;<span class="xtag">html</span>&gt;
+  &lt;<span class="xtag">head</span>&gt;
+    &lt;<span class="xtag">title</span>&gt;A Slideous Show&lt;/<span class="xtag">title</span>&gt;
+    &lt;<span class="xtag">link</span> <span class="xnam">rel</span>=<span class="xval">"stylesheet"</span> <span class="xnam">type</span>=<span class="xval">"text/css"</span> <span class="xnam">href</span>=<span class="xval">"slideous.css"</span> /&gt;
+    &lt;<span class="xtag">script</span> <span class="xnam">src</span>=<span class="xval">"slideous.js"</span> <span class="xnam">type</span>=<span class="xval">"text/javascript"</span>&gt; &lt;/<span class="xtag">script</span>&gt;
+  &lt;/<span class="xtag">head</span>&gt;
+  &lt;<span class="xtag">body</span>&gt;
+    &lt;<span class="xtag">div</span> <span class="xnam">id</span>=<span class="xval">"statusbar"</span>&gt;
+      <span class="cmt">&lt;!-- statusbar content --&gt;</span>
+    &lt;/<span class="xtag">div</span>&gt;
+    &lt;<span class="xtag">div</span> <span class="xnam">class</span>=<span class="xval">"slide"</span>&gt;
+      &lt;<span class="xtag">h1</span>&gt;First Slide&lt;/<span class="xtag">h1</span>&gt;
+      <span class="cmt">&lt;!-- slide content --&gt;</span>
+   &lt;/<span class="xtag">div</span>&gt;
+   <span class="cmt">&lt;!-- more slides --&gt;</span>
+  &lt;/<span class="xtag">body</span>&gt;
+&lt;/<span class="xtag">html</span>&gt;</pre></div>
+    </div>
+
+   	<div class="slide" id="s9" style="display: none;">
+	   <h1>Customising Slideous</h1>
+	   <div><p>You can customise Slideous in several different ways.
+</p><ol style="list-style-type:decimal;">
+<li class="1"><strong>globally</strong> by<ul>
+<li class="1u">creating your individual HTML template file.</li>
+<li class="1u">modifying/extending the minimal CSS file <em>slideous.css</em>. Please note, that it includes two sections:<ul>
+<li class="1uu">@media <em>screen, projection</em></li>
+<li class="1uu">@media <em>print</em></li></ul></li>
+<li class="1u">modifying the configuration section of the script file <em>slideous.js</em>.</li></ul></li>
+<li class="1"><strong>locally</strong> by<ul>
+<li class="1u">adding meta elements to the template's <em>&lt;head&gt;</em> section.
+</li></ul></li></ol></div>
+    </div>
+
+   	<div class="slide" id="s10" style="display: none;">
+	   <h1>Configuration variables</h1>
+	   <div><p>Whenever the string <em><strong>{<i></i>$name}</strong></em> appears in the rest of the document, it is substituted by the corresponding <em><strong>[value]</strong></em> of an existing local or global variable with that name.
+</p><ul>
+<li class="u">Global variables are defined as static javascript variables of the form <code>Slideous.varname</code>.</li>
+<li class="u">Local variables are declared by a set of <em>&lt;meta&gt;</em> elements as <em>name/value</em> pairs.
+</li></ul><pre class="code syntax_xml">&lt;<span class="xtag">meta</span> <span class="xnam">name</span>=<span class="xval">"[name]"</span> <span class="xnam">content</span>=<span class="xval">"[value]"</span> /&gt;</pre><p>
+Local variables defined by <em>&lt;meta&gt;</em> elements are of higher priority and thus overwrite global script variables.</p></div>
+    </div>
+
+   	<div class="slide" id="s11" style="display: none;">
+	   <h1>Configuration example</h1>
+	   <div><p>The following example illustrates the usage of configuration variables:</p>
+<p><strong><em>slideous.js</em></strong>
+</p><pre class="code syntax_js">  <span class="kwd">var</span> Slideous = {
+     ...
+     company: <span class="str">"Virtual Inc."</span>,
+     ...
+  };</pre><p>
+<strong><em>html file</em></strong>
+</p><pre class="code syntax_xml">  ...
+  &lt;<span class="xtag">title</span>&gt;Slide Show&lt;/<span class="xtag">title</span>&gt;
+  &lt;<span class="xtag">meta</span> <span class="xnam">name</span>=<span class="xval">"author"</span> <span class="xnam">content</span>=<span class="xval">"Jon Doe"</span> /&gt;
+  &lt;<span class="xtag">meta</span> <span class="xnam">name</span>=<span class="xval">"date"</span> <span class="xnam">content</span>=<span class="xval">"2005-11-04"</span> /&gt;
+  ...
+  &lt;<span class="xtag">div</span> <span class="xnam">class</span>=<span class="xval">"slide"</span>&gt;
+     &lt;<span class="xtag">h1</span>&gt;{<i></i>$title}&lt;/<span class="xtag">h1</span>&gt;
+     &lt;<span class="xtag">h3</span>&gt;{<i></i>$author}, {<i></i>$company}&lt;/<span class="xtag">h3</span>&gt;
+     &lt;<span class="xtag">h4</span>&gt;{<i></i>$date}&lt;/<span class="xtag">h4</span>&gt;
+  &lt;/<span class="xtag">div</span>&gt;
+  ...</pre><p>
+  is resulting in …
+</p><pre class="code syntax_xml">  ...
+  &lt;<span class="xtag">div</span> <span class="xnam">class</span>=<span class="xval">"slide"</span>&gt;
+     &lt;<span class="xtag">h1</span>&gt;Slide Show&lt;/<span class="xtag">h1</span>&gt;
+     &lt;<span class="xtag">h3</span>&gt;Jon Doe, Virtual Inc.&lt;/<span class="xtag">h3</span>&gt;
+     &lt;<span class="xtag">h4</span>&gt;2005-11-04&lt;/<span class="xtag">h4</span>&gt;
+  &lt;/<span class="xtag">div</span>&gt;
+  ...</pre></div>
+    </div>
+
+   	<div class="slide" id="s12" style="display: none;">
+	   <h1>Predefined Variables</h1>
+	   <div><p><em>Slideous</em> comes with a set of predefined variables, some of which you might use or change to another value within your presentation. Please note, that you are not restricted to them. In fact you can define arbitrary additional variables.</p>
+<table><tbody><tr class="evn"><td> <strong>variable</strong> </td><td> <strong>type</strong> </td><td> <strong>meta</strong> </td><td> <strong>js</strong> </td><td> <strong>description</strong> </td></tr>
+<tr class="odd"><td class="lft">$autoincrement </td><td> boolean </td><td> yes </td><td> yes </td><td class="lft">when true, use incremental display for certain elements, even when not set via <em>class</em>-attribute </td></tr>
+<tr class="evn"><td class="lft">$fontsize </td><td> number </td><td> yes </td><td> yes </td><td class="lft">initial font-size (percent) </td></tr>
+<tr class="odd"><td class="lft">$fontdelta </td><td> number </td><td> yes </td><td> yes </td><td class="lft">value for increment/decrement font-size (percent) </td></tr>
+<tr class="evn"><td class="lft">$mousesensitive </td><td> boolean </td><td> yes </td><td> yes </td><td class="lft">enable forward navigation via mouse click </td></tr>
+<tr class="odd"><td class="lft">$generator </td><td> string </td><td> no </td><td> no </td><td class="lft">"Slideous" </td></tr>
+<tr class="evn"><td class="lft">$slidecount </td><td> number </td><td> no </td><td> no </td><td class="lft">number of slides </td></tr>
+<tr class="odd"><td class="lft">$statusbar </td><td> boolean </td><td> yes </td><td> yes </td><td class="lft">visibility of statusbar </td></tr>
+<tr class="evn"><td class="lft">$title </td><td> string </td><td> no </td><td> no </td><td class="lft">presentation title, taken from the documents <em>&lt;title&gt;</em> element </td></tr>
+<tr class="odd"><td class="lft">$tocid </td><td> string </td><td> yes </td><td> yes </td><td class="lft">add automatically created table of contents to container element with this <em>id</em>-attribute. Use <em>""</em> to suppress a ToC. </td></tr>
+<tr class="evn"><td class="lft">$version </td><td> string </td><td> no </td><td> no </td><td class="lft">Version of <em>Slideous</em> </td></tr></tbody></table></div>
+    </div>
+
+   	<div class="slide" id="s13" style="display: none;">
+	   <h1>Statusbar</h1>
+	   <div><p><img src="./demo/statusbar.png" alt="statusbar" title="statusbar"></p>
+<p><em>Slideous</em> comes with a simple predefined status bar. It is visible in <em>single slide mode</em> only, always located at the bottom of the browser window.</p>
+<p>The statusbar code reads:
+</p><pre class="code syntax_xml">  &lt;<span class="xtag">div</span> <span class="xnam">id</span>=<span class="xval">"statusbar"</span>&gt;
+    &lt;<span class="xtag">span</span> <span class="xnam">style</span>=<span class="xval">"float:right;"</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"contentbutton"</span> <span class="xnam">title</span>=<span class="xval">"content"</span>&gt;C&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"homebutton"</span> <span class="xnam">title</span>=<span class="xval">"first slide"</span>&gt;1&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"prevslidebutton"</span> <span class="xnam">title</span>=<span class="xval">"previous slide"</span>&gt;&amp;laquo;&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"previtembutton"</span> <span class="xnam">title</span>=<span class="xval">"previous item"</span>&gt;&amp;lsaquo;&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"nextitembutton"</span> <span class="xnam">title</span>=<span class="xval">"next item"</span>&gt;&amp;rsaquo;&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"nextslidebutton"</span> <span class="xnam">title</span>=<span class="xval">"next slide"</span>&gt;&amp;raquo;&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"endbutton"</span> <span class="xnam">title</span>=<span class="xval">"last slide"</span>&gt;{<i></i>$slidecount}&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"incfontbutton"</span> <span class="xnam">title</span>=<span class="xval">"content"</span>&gt;A+&lt;/<span class="xtag">button</span>&gt;
+      &lt;<span class="xtag">button</span> <span class="xnam">id</span>=<span class="xval">"decfontbutton"</span> <span class="xnam">title</span>=<span class="xval">"first slide"</span>&gt;A-&lt;/<span class="xtag">button</span>&gt;
+    &lt;/<span class="xtag">span</span>&gt;
+    &lt;<span class="xtag">span</span> <span class="xnam">id</span>=<span class="xval">"eos"</span>&gt;&amp;frac12;&lt;/<span class="xtag">span</span>&gt;
+    &lt;<span class="xtag">span</span> <span class="xnam">title</span>=<span class="xval">"{<i></i>$location}, {<i></i>$date}"</span>&gt;{<i></i>$title}, {<i></i>$author}&lt;/<span class="xtag">span</span>&gt;
+    &lt;<span class="xtag">span</span> <span class="xnam">style</span>=<span class="xval">"position:absolute;left:45%;"</span>&gt;
+      &lt;<span class="xtag">span</span> <span class="xnam">id</span>=<span class="xval">"slideidx"</span>&gt;&lt;/<span class="xtag">span</span>&gt; of {<i></i>$slidecount}
+    &lt;/<span class="xtag">span</span>&gt;
+  &lt;/<span class="xtag">div</span>&gt;</pre><p>
+Feel free to design your own statusbar.
+</p><ul>
+<li class="u">There are two elements with special meaning. Slideous identifies them by their <em>id</em>-attributes.<ol style="list-style-type:decimal;">
+<li class="u1">The current slide index is automatically injected into an element with <code class="syntax_xml"><span class="xnam">id</span>=<span class="xval">"slideidx"</span></code>, whenever the slide is changing. (see <em><code> 2 </code> of  7</em> in the above example statusbar).</li>
+<li class="u1">When the current slide is incomplete, i.e. there are still some invisible items available for incremental display, then an element with <code>(xml)id="eos"</code> is shown; otherwise hidden. (see<code> ½ </code>in the above statusbar)).</li></ol></li>
+<li class="u">When using pretty images as navigation buttons, be aware to add the corresponding <em>id</em>-attributes to them.</li></ul></div>
+    </div>
+
+   	<div class="slide" id="s14" style="display: none;">
+	   <h1>Miscellaneous</h1>
+	   <div><p><strong>Table of Contents</strong></p>
+<p>It is easy to let <em>Slideous</em> automatically create a ToC. Simply set the value of <em>$tocid</em> to the <em>id</em>-attribute of an empty container element anywhere in your document. Slideous will insert a ToC item for each slide at startup.  The ToC item's markup is defined by variable <em>Slideous.tocitem</em>. With that you can either create an unordered list of links in a ToC slide or build a drop down list in the status bar.</p>
+<p><strong>Print a Handout</strong>
+</p><ul>
+<li class="u">Add <code class="syntax_xml">&lt;<span class="xtag">div</span> <span class="xnam">class</span>=<span class="xval">"handout"</span>&gt;...&lt;/<span class="xtag">div</span>&gt;</code> sections for additional content visible only in the handout document.</li>
+<li class="u">Eventually customise the <em>@media print</em> section in <em>slideous.css</em>.</li>
+<li class="u">Change the View to Print View <em>(P-key)</em>.</li>
+<li class="u">Use the browsers <em>Print</em> or <em>Print Preview</em> command to send the document to the your printer. <em>(<a href="http://goessner.net/download/prj/slideous/slideous.pdf">See this print result</a>).</em></li>
+</ul>
+<p><strong>Internal Links</strong></p>
+<p>Use the markup
+<code class="syntax_xml">&lt;<span class="xtag">a</span> <span class="xnam">href</span>=<span class="xval">"#s[index]"</span>&gt;...&lt;/<span class="xtag">a</span>&gt;"</code> for linking from one slide to another. Please note, that the browser's back button does not work as expected with internal slide links.</p>
+<p><strong>The Slideous Files</strong></p>
+<p>Get them <a href="http://goessner.net/download/prj/slideous/">here</a>.</p>
+<p><strong>Acknowledgment</strong></p>
+<p>Many thanks to <a href="http://www.meyerweb.com/">Eric Meyer</a> and <a href="http://www.w3.org/People/Raggett/]">Dave Raggett</a> for their useful and inspiring work.</p>
+<p><strong>License</strong></p>
+<p>This work is licensed under <a href="http://creativecommons.org/licenses/LGPL/2.1/">Creative Commons GNU LGPL License</a>.</p>
+<p><strong>Contact</strong></p>
+<p>If you want to ask a question, give suggestions or simply have some comments please send them to <a href="http://goessner.net/2005/11/slideous-show.html">my weblog</a> or contact me directly under <a href="mailto:stefan@goessner.net">mailto:stefan@goessner.net</a>.
+</p></div>
+    </div>
+
+
+
+   </body></html>
